@@ -310,59 +310,18 @@
 - 뱀신의 이빨 (모든 속성 공격이 가능한 전설급 무기)
 - 게임 클리어 및 엔딩
 
-## 퀘스트 시스템 구현 가이드라인
+## 퀘스트 진행과 화면 구성
 
-### 퀘스트 데이터 구조
+### 수집과 처치를 함께 요구하는 퀘스트 예시
 
-```javascript
-{
-    id: "unique_quest_id",
-    name: "퀘스트 이름",
-    description: "퀘스트 설명",
-    giver: "npc_id",
-    type: "collection", // collection, kill, explore, escort, puzzle, choice
-    requirements: {
-        level: 5, // 최소 레벨
-        quests: ["previous_quest_id"], // 선행 퀘스트
-        items: ["required_item_id"], // 필요 아이템
-        floor: 3 // 최소 층
-    },
-    objectives: [
-        {
-            type: "collect",
-            target: "item_id",
-            count: 5,
-            current: 0,
-            description: "아이템 5개 수집"
-        },
-        {
-            type: "kill",
-            target: "enemy_id",
-            count: 3,
-            current: 0,
-            description: "적 3마리 처치"
-        }
-    ],
-    rewards: [
-        {
-            type: "item",
-            id: "reward_item_id",
-            count: 1
-        },
-        {
-            type: "gold",
-            amount: 500
-        },
-        {
-            type: "exp",
-            amount: 1000
-        }
-    ],
-    state: "available", // available, active, completed, failed
-    timeLimit: 0, // 0은 제한 없음, 초 단위
-    choices: [] // 선택 퀘스트인 경우 선택지 배열
-}
-```
+| 항목 | 내용 |
+| --- | --- |
+| 수락 조건 | 3층 이상에서 레벨 5 이상인 플레이어가 선행 퀘스트를 완료하고 지정 아이템을 소지해야 한다. |
+| 목표 | 아이템 5개를 모으고 적 3마리를 처치한다. 두 목표의 진행도는 따로 표시한다. |
+| 시간 제한 | 이 의뢰에는 시간 제한이 없다. |
+| 완료 보상 | 보상 아이템 1개, 골드 500, 경험치 1,000을 받는다. |
+
+퀘스트 목록에는 의뢰인과 퀘스트 이름, 진행 상태(수락 가능·진행 중·완료·실패)를 표시한다. 상세 화면에서는 의뢰 내용과 목표, 보상을 확인한다. 선택형 퀘스트에서는 대화 중 선택지에 따라 결과가 달라진다.
 
 ### 퀘스트 UI 요소
 
@@ -372,7 +331,7 @@
 4. **퀘스트 알림**: 퀘스트 진행 상태 변화 시 알림 표시
 5. **대화 인터페이스**: NPC와의 대화 및 퀘스트 수락/완료 인터페이스
 
-### NPC 상호작용 구현
+### NPC 상호작용
 
 1. **대화 시스템**: 텍스트 기반 대화창과 선택지 표시
 2. **조건부 대화**: 플레이어 상태, 아이템, 퀘스트 진행도에 따른 다른 대화 분기
